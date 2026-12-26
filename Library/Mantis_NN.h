@@ -3,10 +3,10 @@ NEURAL NETWORK FOR ARDUINO
 
 Two classes: NN_Layer and NN (NN has array of NN_Layers as its member)
 Features:
- - Backpropagation algorythm for learning
- - Six activation functions for hiddean layers and output layer can be set independently (Sigmoid, Identity, ReLU, Softplus, Leaky ReLU, ELU)
+ - Backpropagation algorithm for learning
+ - Six activation functions for hidden and output layers can be set independently (Sigmoid, Identity, ReLU, Softplus, Leaky ReLU, ELU)
  - MSE and BCE Loss functions
- - Graadient clipping
+ - Gradient clipping
 
 
 Version 3.8 - 2026-12-13
@@ -14,8 +14,8 @@ Version 3.8 - 2026-12-13
 
 Version 3.7 - 2026-09-18
 - Gradient clipping option added
-- Weights initialisation coeficient added (now it is [-1*NN_WEIGHTS_INIT_COEF, 1*NN_WEIGHTS_INIT_COEF])
-- Bias weights initialisation range fixed (now it is the same as node weights: [-1*NN_WEIGHTS_INIT_COEF, 1*NN_WEIGHTS_INIT_COEF]) 
+- Weight initialization coefficient added (now it is [-1*NN_WEIGHTS_INIT_COEF, 1*NN_WEIGHTS_INIT_COEF])
+- Bias-weight initialization range fixed (now it is the same as node weights: [-1*NN_WEIGHTS_INIT_COEF, 1*NN_WEIGHTS_INIT_COEF])
 
 
 Version 3.6 - 2026-08-18
@@ -27,7 +27,7 @@ Version 3.5 - 2026-08-14
  - calcNeuroneNetInput() added
 
 Version 3.4 - 2026-08-11
- - Normalisation of weighted sums for hidden layers added (function propagate_layer() updated, directive #define NN_HL_NORMALISATION added)
+ - Normalization of weighted sums for hidden layers added (function propagate_layer() updated, directive #define NN_HL_NORMALISATION added)
 
 Version 3.3 - 2026-06-11
  - added function domains and corresponding getters
@@ -40,28 +40,28 @@ Version 3.1 - 2026-04-24
 
 Version 3.0 - 2026-04-13
  - Back to NEW/DELETE memory allocation methods (revised)
- - Object creation and initialisation revised
+ - Object creation and initialization revised
  - void setNumOfLayers() added
  - copy_node_activation() added
 
 Version 2.1 - 2026-04-11
  - allocation of memory for NN_Layer objects using malloc: 
- - pointer arythmetic to address NN_Layer objects instead of array indexing
- - estimating RAM need for eack NN_Layer object using estimateTotalLayersRAM()
- - another methods for NN initialisation: setNumOfNodes() and initEmptyNN()
+ - pointer arithmetic to address NN_Layer objects instead of array indexing
+ - estimated RAM needed for each NN_Layer object using estimateTotalLayersRAM()
+ - additional methods for NN initialization: setNumOfNodes() and initEmptyNN()
 
 Version 2.0 - 2026-04-03
  - implemented as class
  - added inverse of activation functions
  - added methods to call current activation functions (for input/hidden and for output)
  - added general map function for double type
- - weights is zero centerd upun initialisation
+ - weights are zero-centered upon initialization
 
 Version 1.1 - 2026-03-29
  - Added Get and Set functions for weights
  - Added Set function to Out nodes
  - Added get and set function for each individual element (for each weight, each node etc)
- - Trying to use smaller datatypes (byte instead of int where possible)
+ - Trying to use smaller data types (byte instead of int where possible)
 
 Version 1.0 - 2026-03-23
  - Basic
@@ -70,45 +70,45 @@ Refs:
 --
 NN
 --
-[1] R. Yehoshua, Backpropagation: Step-By-Step Derivation,鈥?Towards Data Science. 
+[1] R. Yehoshua, "Backpropagation: Step-by-Step Derivation," Towards Data Science.
     Accessed: Mar. 24, 2026. [Online]. Available: https://towardsdatascience.com/backpropagation-step-by-step-derivation-99ac8fbdcc28/
-[2] LDS team, 鈥淏ackpropagation: The Engine of Deep Learning,鈥?Let鈥檚 Data Science. 
+[2] LDS team, "Backpropagation: The Engine of Deep Learning," Let's Data Science.
     Accessed: Mar. 24, 2026. [Online]. Available: https://letsdatascience.com/blog/backpropagation-engine-of-deep-learning
-[3] M. Nielsen, 鈥淗ow the backpropagation algorithm works (Chapter 2),鈥?Neuralnetworksanddeeplearning. Accessed: Mar. 24, 2026. [Online]. 
+[3] M. Nielsen, "How the Backpropagation Algorithm Works (Chapter 2)," Neural Networks and Deep Learning. Accessed: Mar. 24, 2026. [Online].
     Available: http://neuralnetworksanddeeplearning.com/chap2.html
-[7] D. E. Rumelhart, G. E. Hinton, and R. J. Williams, 鈥淟earning representations by back-propagating errors,鈥?Nature, vol. 323, no. 6088, pp. 533鈥?36, Oct. 1986, doi: 10.1038/323533a0.
-    Accesed: April 03, 2026. [Online]. Available: https://web.stanford.edu/~jlmcc/papers/PDP/Volume%201/Chap8_PDP86.pdf
-[4] GeeksForGeeks, 鈥淎ctivation functions in Neural Networks,鈥?GeeksForGeeks. Accessed: Mar. 24, 2026. [Online]. 
+[7] D. E. Rumelhart, G. E. Hinton, and R. J. Williams, "Learning Representations by Back-Propagating Errors," Nature, vol. 323, no. 6088, pp. 533-536, Oct. 1986, doi: 10.1038/323533a0.
+    Accessed: April 03, 2026. [Online]. Available: https://web.stanford.edu/~jlmcc/papers/PDP/Volume%201/Chap8_PDP86.pdf
+[4] GeeksForGeeks, "Activation Functions in Neural Networks," GeeksForGeeks. Accessed: Mar. 24, 2026. [Online].
     Available: https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/
-[5] 艁. Gebel, 鈥淲hy We Need Bias in Neural Networks,鈥?Towards Data Science. Accessed: Mar. 24, 2026. [Online]. 
+[5] D. Gebel, "Why We Need Bias in Neural Networks," Towards Data Science. Accessed: Mar. 24, 2026. [Online].
     Available: https://towardsdatascience.com/why-we-need-bias-in-neural-networks-db8f7e07cb98/   
 ---    
 RNN
 ---
-[6] J. L. Elman, 鈥淔inding Structure in Time,鈥?Cognitive Science, vol. 14, no. 2, pp. 179鈥?11, Mar. 1990, doi: 10.1207/s15516709cog1402_1.
-    Accesed: April 03, 2026. [Online]. Available: https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1402_1
+[6] J. L. Elman, "Finding Structure in Time," Cognitive Science, vol. 14, no. 2, pp. 179-211, Mar. 1990, doi: 10.1207/s15516709cog1402_1.
+    Accessed: April 03, 2026. [Online]. Available: https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1402_1
 -------------------------     
 Implementation on Arduino 
 -------------------------
-[7] Baxter, 鈥淩unning a Neural Net on an Arduino UNO,鈥?Baxter Builds. Accessed: Mar. 24, 2026. [Online]. 
+[7] Baxter, "Running a Neural Net on an Arduino UNO," Baxter Builds. Accessed: Mar. 24, 2026. [Online].
     Available: https://baxterbuilds.com/running-a-neural-net-on-an-arduino-uno/  
 -----------------------    
 Memory usage estimation
 -----------------------
-[8] G. Shetty, 鈥淒etermining the Size of a Class Object,鈥?Cprogramming. Accessed: Apr. 20, 2026. [Online]. 
+[8] G. Shetty, "Determining the Size of a Class Object," Cprogramming. Accessed: Apr. 20, 2026. [Online].
     Available: https://www.cprogramming.com/tutorial/size_of_class_object.html
 ----------    
 C++ Coding   
 ----------
-[9] A. Alam, 鈥淗ow to Pass 2D Array to a Function in C++,鈥?Intellipaat Software Solutions. Accessed: Mar. 24, 2026. [Online]. 
+[9] A. Alam, "How to Pass a 2D Array to a Function in C++," Intellipaat Software Solutions. Accessed: Mar. 24, 2026. [Online].
     Available: https://intellipaat.com/blog/pass-2d-array-parameter-to-functions-in-c-plus-plus/
-[10] J. Hu, 鈥淗ow to Pass 2D Array to a Function in C++,鈥?DelftStack. Accessed: Mar. 24, 2026. [Online]. 
+[10] J. Hu, "How to Pass a 2D Array to a Function in C++," DelftStack. Accessed: Mar. 24, 2026. [Online].
     Available: https://www.delftstack.com/howto/cpp/how-to-pass-2d-array-to-function-in-cpp/    
-[11] GeeksForGeeks, 鈥淗ow to Create a Dynamic 2D Array Inside a Class in C++?,鈥?GeeksForGeeks. Accessed: Apr. 20, 2026. 
+[11] GeeksForGeeks, "How to Create a Dynamic 2D Array Inside a Class in C++," GeeksForGeeks. Accessed: Apr. 20, 2026.
     [Online]. Available: https://www.geeksforgeeks.org/cpp/create-dynamic-2d-array-inside-class-c/    
-[12] GeeksForGeeks, 鈥淗ow to Deallocate a 2D Array in C++?,鈥?GeeksForGeeks. Accessed: Apr. 20, 2026. [Online]. 
+[12] GeeksForGeeks, "How to Deallocate a 2D Array in C++," GeeksForGeeks. Accessed: Apr. 20, 2026. [Online].
     Available: https://www.geeksforgeeks.org/cpp/how-to-deallocate-a-2d-array-in-cpp/
-[13] GeeksForGeeks, 鈥淒estructors in C++,鈥?GeeksForGeeks. Accessed: Apr. 20, 2026. [Online]. 
+[13] GeeksForGeeks, "Destructors in C++," GeeksForGeeks. Accessed: Apr. 20, 2026. [Online].
     Available: https://www.geeksforgeeks.org/cpp/destructors-c/
 [14] GeeksForGeeks, 鈥淗ow to initialize Array of objects with parameterized constructors in C++,鈥?GeeksForGeeks. 
     Accessed: Apr. 20, 2026. [Online]. Available: https://www.geeksforgeeks.org/cpp/how-to-initialize-array-of-objects-with-parameterized-constructors-in-c/
@@ -137,7 +137,7 @@ C++ Coding
 #define NN_GRADIENT_CLIPPING_COEF 0.9
 
 // WEIGHTS INITIALIZATION
-#define NN_WEIGHTS_INIT_COEF 1.0 // weights initialised randomly -1*NN_WEIGHTS_INIT_COEF...+1*NN_WEIGHTS_INIT_COEF
+#define NN_WEIGHTS_INIT_COEF 1.0 // weights initialized randomly from -1*NN_WEIGHTS_INIT_COEF to +1*NN_WEIGHTS_INIT_COEF
 
 // Gradient update optimisation (NOT IMPLEMENTED)
 //#define NN_GRADIENT_UPD_USE_MOMENTUM  // (NOT IMPLEMENTED)
@@ -178,14 +178,14 @@ C++ Coding
 
 // TRAINING
 // (Used for list_train_dynamic_data() and list_train_static_data
-#define NN_EPOCHS_CNT  200          // Number of loops throught data set to finish training cycle
-#define NN_TRAINING_CYCLES_CNT 1    // Number of times to repeat tearning for each row
+#define NN_EPOCHS_CNT  200          // Number of loops through the data set to finish a training cycle
+#define NN_TRAINING_CYCLES_CNT 1    // Number of times to repeat training for each row
 #define NN_MAX_LOSS 0.0025          // It is OK to stop learning when network error is below this value
 #define NN_CHECK_AVG_D              // Directive to check average Delta value of whole network
 #define NN_MIN_AVG_D 0.01           // It is OK to stop learning when network average Delta is below this value 
 
 // RAM USAGE ESTIMATION (OBSOLETE, NOT USED)
-#define LAYER_EXTRA_RAM 25        // extra RAM for safety, experementally tested value (Arduino Nano). For 10-node layer with
+#define LAYER_EXTRA_RAM 25        // extra RAM for safety, experimentally tested value (Arduino Nano). For 10-node layer with
                                   // 10 input weights for each node, difference between actual and estimated value was 17 bytes (593 vs 610). 
                                   // Or, for example for 6-node layer with 10 input weights for each node
                                   // difference was 9 bytes (361 vs 370 bytes)
@@ -260,9 +260,9 @@ class NN
     // Init/Setup
     void init(byte l_cnt);                        // same as Minimal Constructor
     void setNumOfLayers(byte l_cnt);              // set number of layers in the NN
-    void setNumOfNodes(byte l_idx, byte n_cnt);   // set number of nodes for particukar layer (n_cnt is the number of nodes in layer l_idx)
-    void initEmptyNN();                           // allocate and populate NN layers          
-    void randomizeWeights(byte seed);             // set all input weights = some random vqlue between -1 and 1
+    void setNumOfNodes(byte l_idx, byte n_cnt);   // set number of nodes for a particular layer (n_cnt is the number of nodes in layer l_idx)
+    void initEmptyNN();                           // allocate and populate NN layers
+    void randomizeWeights(byte seed);             // set all input weights to random values between -1 and 1
 
     // Getters / Settters
     byte getCntL();                                   // Get number of layers
@@ -341,32 +341,32 @@ class NN
       double fun_dELU(double x);
     #endif
     
-    double fun_act_H(double x);           // "#defined" activation function for hidden layer
-    double fun_act_O(double x);           // "#defined" activation function for output layer
-    double fun_inv_H(double x);           // inv of "#defined" activation function for hidden layer
-    double fun_inv_O(double x);           // inv of "#defined" activation function for output layer
-    double fun_dAct_H(double x);          // derivative of "#defined" activation function for hidden layer
-    double fun_dAct_O(double x);          // derivative of "#defined" activation function for output layer
-    double fun_Loss(double o, double y);  // "#defined" loss function
-    double fun_dLoss(double o, double y);  // derivative of "#defined" loss function
+    double fun_act_H(double x);           // selected activation function for the hidden layer
+    double fun_act_O(double x);           // selected activation function for the output layer
+    double fun_inv_H(double x);           // inverse of the selected hidden-layer activation function
+    double fun_inv_O(double x);           // inverse of the selected output-layer activation function
+    double fun_dAct_H(double x);          // derivative of the selected activation function for the hidden layer
+    double fun_dAct_O(double x);          // derivative of the selected activation function for the output layer
+    double fun_Loss(double o, double y);  // selected loss function
+    double fun_dLoss(double o, double y);  // derivative of the selected loss function
 
     // Scaling input/output
-    double scale_to_hidden_domain(double in_val, double in_range_min, double in_range_max);      // Scaling val from [in_range_min, in_range_max] into domain of INPUT/HIDDEN layers activation function
-    double scale_to_output_domain(double tgt_val, double tgt_range_min, double tgt_range_max);  // Scaling val from [tgt_range_min, tgt_range_max] into domain of OUTPUT layers activation function
-    double scale_to_hidden_domain_and_calc_activation(double in_val, double in_range_min, double in_range_max);  // Scaling + applying INPUT/HIDDEN layers activation function
-    double scale_to_output_domain_and_calc_activation(double tgt_val, double tgt_range_min, double tgt_range_max);  // Scaling + applying OUTPUT layers activation function
-    double descale_output(byte out_idx, double tgt_range_min, double tgt_range_max);  // Applying inverse of INPUT/HIDDEN layers activation function and re-scaling back to [in_range_min, in_range_max]
-    double calc_output_inv_activation_and_descale(byte out_idx, double tgt_range_min, double tgt_range_max); // Applying inverse of OUTPUT layers activation function and re-scaling back to [tgt_range_min, tgt_range_max]
+    double scale_to_hidden_domain(double in_val, double in_range_min, double in_range_max);      // Scale a value from [in_range_min, in_range_max] into the input/hidden-layer activation domain
+    double scale_to_output_domain(double tgt_val, double tgt_range_min, double tgt_range_max);  // Scale a value from [tgt_range_min, tgt_range_max] into the output-layer activation domain
+    double scale_to_hidden_domain_and_calc_activation(double in_val, double in_range_min, double in_range_max);  // Scale an input and apply the input/hidden-layer activation function
+    double scale_to_output_domain_and_calc_activation(double tgt_val, double tgt_range_min, double tgt_range_max);  // Scale a target and apply the output-layer activation function
+    double descale_output(byte out_idx, double tgt_range_min, double tgt_range_max);  // Map an output activation back to [tgt_range_min, tgt_range_max]
+    double calc_output_inv_activation_and_descale(byte out_idx, double tgt_range_min, double tgt_range_max); // Invert the output activation and map it back to [tgt_range_min, tgt_range_max]
 
   
 
     // Core functions
     double calcNeuroneNetInput(byte l_idx, byte n_idx);
-    void propagate_layer(byte idx);                                   // aux function for propagate_network()
+    void propagate_layer(byte idx);                                   // auxiliary function for propagate_network()
     void propagate_network(double* X); 
-    void calc_output_layer_deltas(double* Y);                         // aux function for backpropagate_network()
-    void calc_hidden_layer_deltas(byte l_idx);                        // aux function for backpropagate_network()
-    void update_layer_weights(byte l_idx);                            // aux function for backpropagate_network()
+    void calc_output_layer_deltas(double* Y);                         // auxiliary function for backpropagate_network()
+    void calc_hidden_layer_deltas(byte l_idx);                        // auxiliary function for backpropagate_network()
+    void update_layer_weights(byte l_idx);                            // auxiliary function for backpropagate_network()
     void backpropagate_network(double* Y);
     double single_train(double* X, double* Y);                        // one data row training
     double list_train_dynamic_data(double** XList, double** YList, byte r_cnt);    // list training, inputs are double pointer arrays
@@ -376,7 +376,7 @@ class NN
     double list_train_static_data(double (&XList)[xrows][xcols], double (&YList)[yrows][ycols], byte r_cnt);    // list training, inputs are static arrays 
 
     // Aux
-    void copy_node_activation(byte from_l, byte from_n, byte to_l, byte to_n, double coef);   // for recurent network implementation
+    void copy_node_activation(byte from_l, byte from_n, byte to_l, byte to_n, double coef);   // for recurrent network implementation
     
     
     void debugWaitSerialOutAvailable();     // wait until output buffer available
@@ -387,8 +387,8 @@ class NN
     void disp_Outputs();
 
     // Memory usage estimation
-    int estimateHiddenLayerRAM(int n_cnt, int w_cnt); // aux function for estimateTotalLayersRAM()
-    int estimateInputLayerRAM(int n_cnt);             // aux function for estimateTotalLayersRAM()
+    int estimateHiddenLayerRAM(int n_cnt, int w_cnt); // auxiliary function for estimateTotalLayersRAM()
+    int estimateInputLayerRAM(int n_cnt);             // auxiliary function for estimateTotalLayersRAM()
     int estimateTotalLayersRAM();
      
 };
@@ -396,9 +396,10 @@ class NN
 template<size_t xrows, size_t xcols, size_t yrows, size_t ycols>
 double NN::list_train_static_data(double (&XList)[xrows][xcols], double (&YList)[yrows][ycols], byte r_cnt)
 {
-    
-   // This function performs train of the network on the full training set
-   // Arguments:
+   // Copilot comment: This template implementation trains on stack-based 2D arrays.
+   // It preserves the dynamic training flow: forward pass, backpropagation,
+   // loss accumulation, averaging, and an early stop when NN_MAX_LOSS is reached.
+   // This function trains the network on the full training set.
 
   #ifdef NN_REPORT_MODE
       Serial.println(F("NN::list_train_static start"));

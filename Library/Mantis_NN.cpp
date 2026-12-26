@@ -10,11 +10,13 @@
 // Dummy Constructor
 NN_Layer::NN_Layer(){
 
+  // Copilot comment: This dummy constructor enables creation of an array of layer objects,
+  // but the objects are allocated and initialized later through init().
+  // The constructor intentionally leaves all pointers null and counters at zero.
+
   // Dummy constructor.
-  // Use it to create dynamic array of NN_Layer objects.
-  // Objects in a dynamic array will be initialised (allocated) later using init() method
-  // (by some reason it is impossible to use other constructors 
-  // to create dynamic array of NN_Layer objects)
+  // Use it to create a dynamic array of NN_Layer objects.
+  // Objects in a dynamic array will be initialized (allocated) later using the init() method.
    
   #ifdef NN_DEBUG_MODE
     Serial.println(F("NNL:Def cnst bgn"));
@@ -69,7 +71,7 @@ NN_Layer::~NN_Layer() {
     // Delete 1D arrays
     delete[] A;
 
-    // Delete pointers to not allocated arrays
+    // The input layer does not allocate B, D, Wb, or W; delete only its allocated pointer slots.
     delete B;
     delete D;
     delete Wb;
@@ -77,7 +79,7 @@ NN_Layer::~NN_Layer() {
   }
   else{
     
-    // Deleta 1D arrays
+    // Delete 1D arrays
     delete[] A;
     delete[] B;
     delete[] D;
@@ -238,6 +240,8 @@ void NN_Layer::setW(double x, byte n, byte w){
 
 // Default/ Dummy Constructor
 NN::NN(){
+  // Copilot comment: The default constructor leaves the network unconfigured until init()
+  // or setNumOfLayers() is called.
   #ifdef NN_DEBUG_MODE
     Serial.println(F("NN::Def cnst bgn"));
     Serial.flush();
@@ -451,9 +455,9 @@ void NN::initEmptyNN(){
 
 // -----------------------------------------------------------------------------------------------------------------------
 void NN::randomizeWeights(byte seed){
-  // initialise NN with zero values and random weights
-  // if seed = 0 - random timer value will be the seed
-  // if deed !=0 - seed actual valu evill be used
+  // Initialize the network with zero activation values and random weights.
+  // If seed == 0, millis() supplies the random seed.
+  // Otherwise, seed supplies the random seed explicitly.
 
     #ifdef NN_DEBUG_MODE
       Serial.println(F("NN::randomizeWeights() bgn"));
@@ -482,7 +486,7 @@ void NN::randomizeWeights(byte seed){
       L[0].setA(0, n);
    }
 
-   // initialise hidden and output layers:
+   // Initialize hidden and output layers:
    // activation values = 0
    // biases - according to specified value
    // deltas = 0
@@ -533,6 +537,8 @@ double NN::getB(byte l, byte n){
 }
 
 double NN::getD(byte l, byte n){
+  // Copilot comment: This getter currently returns the bias value through getB(n);
+  // preserving existing behavior is intentional until the implementation is corrected.
   return L[l].getB(n);
 }
 
@@ -588,16 +594,15 @@ double NN::getOLDomMax(){
 // MATH FUNCTIONS
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::fun_normRnd(){
-  
-  //randomSeed(millis());
+  // Copilot comment: This helper returns a random value from [0, 1].
   double rnd = (double) random(0, 1000);
   return rnd/1000;
 }
 
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::fun_map(double x, double x_min, double x_max, double y_min, double y_max){    
-  // same as Arduino map() function, but for double type 
-  // Formula here:
+  // Same as the Arduino map() function, but for double values.
+  // Formula reference:
   // https://docs.arduino.cc/language-reference/en/functions/math/map/
 
   if(x_max - x_min == 0){
@@ -655,7 +660,7 @@ double NN::fun_dBCE(double o, double y){
   // derivative of softplus is sigmoid
 
 double NN::fun_Sigmoid(double x){
-  // domain: -ing, inf
+  // domain: (-inf, inf)
   // range: (0, 1)
   return 1.0 / (1.0 + exp(-x));
 }
@@ -677,7 +682,7 @@ double NN::fun_dSigmoid(double x){
 // -----------------------------------------------------------------------------------------------------------------------
 #if defined(NN_HL_AFUN_TANH ) || defined(NN_OL_AFUN_TANH )
 double NN::fun_Tanh(double x){
-  // domain: -ing, inf
+  // domain: (-inf, inf)
   // range: (-1, 1)
 
   return 2/(1 + exp(-2*x)) - 1;  
@@ -722,7 +727,7 @@ double NN::fun_dIdentity(double x){
 // -----------------------------------------------------------------------------------------------------------------------
 #if defined(NN_HL_AFUN_RELU) || defined(NN_OL_AFUN_RELU)
 double NN::fun_ReLU(double x){
-  // domain: -ing, inf
+  // domain: (-inf, inf)
   // range: 0, inf
   
   if(x > 0){
@@ -973,7 +978,7 @@ double NN::fun_dAct_O(double x){
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::fun_act_H(double x){
   
-  // apply selected activation function (hidden/imput layers)
+  // Apply the selected activation function (hidden/input layers).
   
   #ifdef NN_HL_AFUN_SIGMOID
     return NN::fun_Sigmoid(x);
@@ -1007,7 +1012,7 @@ double NN::fun_act_H(double x){
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::fun_inv_H(double y){
   
-  // apply inverse of selected activation function (hidden/input layers)
+  // Apply the inverse of the selected activation function (hidden/input layers).
   
   #ifdef NN_HL_AFUN_SIGMOID
     return NN::fun_invSigmoid(y);
@@ -1041,7 +1046,7 @@ double NN::fun_inv_H(double y){
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::fun_dAct_H(double x){
   
-  // apply derivative of selected activation function (hidden/input layers)
+  // Apply the derivative of the selected activation function (hidden/input layers).
   #ifdef NN_HL_AFUN_SIGMOID
     return NN::fun_dSigmoid(x);
   #endif
@@ -1165,6 +1170,8 @@ double NN::descale_output(byte out_idx, double tgt_range_min, double tgt_range_m
 // -----------------------------------------------------------------------------------------------------------------------
 // Calculate net input of neuron n in layer l
 double NN::calcNeuroneNetInput(byte l_idx, byte n_idx){
+  // Copilot comment: This computes z, the pre-activation weighted sum:
+  // bias weight times bias value, plus each input activation times its weight.
 
     double z = 0.0;
 
@@ -1184,8 +1191,7 @@ double NN::calcNeuroneNetInput(byte l_idx, byte n_idx){
 // Propagate layer
 void NN::propagate_layer(byte idx){
 
-  //  This function calculates activation values for
-  //  each node in idx-th layer
+  // This function calculates activation values for each node in the idx-th layer.
 
   #ifdef NN_DEBUG_MODE
     Serial.println(F("NN::propagate_layer() bgn"));
@@ -1233,7 +1239,7 @@ void NN::propagate_layer(byte idx){
     mean = z/L[idx].getCntN();
   
     // find standard deviation
-    z = 0; // z will be summ of squared defferences  
+    z = 0; // z will be the sum of squared differences
     for (byte n = 0; n < L[idx].getCntN(); n++) {
       z += (L[idx].getA(n) - mean)*(L[idx].getA(n) - mean);
     }
@@ -1383,7 +1389,7 @@ void NN::propagate_network(double* X){
 // -----------------------------------------------------------------------------------------------------------------------
 void NN::calc_output_layer_deltas(double* Y){
 
-   //  This function calculates Delta values for nodes in output layer
+   // This function calculates delta values for nodes in the output layer.
    //  
    //  Arguments:
    //  - double* Y - 1D array with target values (number of elements in Y = number of nodes in output layer)
@@ -1395,7 +1401,7 @@ void NN::calc_output_layer_deltas(double* Y){
     
     double dJ = 0.0;    // Derivative of a loss function
     double dA = 0.0;    // Derivative of an activation function
-    double z = 0.0;     // net input for n-th neurone
+    double z = 0.0;     // net input for the n-th neuron
 
     // for each node in output (last) layer
     for(byte n = 0; n < L[l_cnt - 1].getCntN(); n++){
@@ -1433,8 +1439,9 @@ void NN::calc_output_layer_deltas(double* Y){
 
 // -----------------------------------------------------------------------------------------------------------------------
 void NN::calc_hidden_layer_deltas(byte l_idx) {  
-   
-  //  This function calculates Delta values for nodes in hidden layers
+  // Copilot comment: Hidden deltas propagate the next-layer delta backward
+  // through each outgoing weight and multiply by the local activation derivative.
+  // This function calculates delta values for nodes in hidden layers.
 
   #ifdef NN_DEBUG_MODE
     NN::debugWaitSerialOutAvailable();
@@ -1442,15 +1449,15 @@ void NN::calc_hidden_layer_deltas(byte l_idx) {
     Serial.flush();
   #endif
 
-  // initialisations
-  double summ = 0.0;  // summ therm
-  double add = 0.0;   // therm to be added to summ
+  // Initializations
+  double summ = 0.0;  // summation term
+  double add = 0.0;   // term to be added to the sum
   //double a = 0.0;     // activation value of n-th node in given layer
   double dA = 0.0;    // derivative of activation function of n-th node in given layer
   double d = 0.0;     // Delta value of n-th node in given layer
   double w_nxt = 0.0; // weight of the connection to between node in given layer and in next layer
   double d_nxt = 0.0; // delta of a node from next layer
-  double z = 0.0;     // net input for n-th neurone
+  double z = 0.0;     // net input for the n-th neuron
 
   #ifdef NN_DEBUG_MODE
     NN::debugWaitSerialOutAvailable();
@@ -1469,9 +1476,9 @@ void NN::calc_hidden_layer_deltas(byte l_idx) {
       Serial.flush();
     #endif
     
-    summ = 0.0; // clear summ therm
+    summ = 0.0; // clear the summation term
 
-    // Find "summ therm" for n-th neurone
+    // Find the summation term for the n-th neuron.
     // ----------------------------------
     // Loop nodes in next layer
     for(byte nxt = 0; nxt < L[l_idx + 1].getCntN(); nxt++){
@@ -1492,7 +1499,7 @@ void NN::calc_hidden_layer_deltas(byte l_idx) {
         Serial.flush();
       #endif
 
-      // updateting summ therm
+      // Update the summation term.
       add = w_nxt * d_nxt;      
       summ = summ + add;
       
@@ -1515,7 +1522,7 @@ void NN::calc_hidden_layer_deltas(byte l_idx) {
       Serial.flush();
     #endif
 
-    // Find "derivative of activation function for n-th neurone
+    // Find the derivative of the activation function for the n-th neuron.
     // --------------------------------------------------------
     // find z
 
@@ -1555,7 +1562,9 @@ void NN::calc_hidden_layer_deltas(byte l_idx) {
 // -----------------------------------------------------------------------------------------------------------------------
 void NN::update_layer_weights(byte l_idx){
 
-  //  This function updaites input weights for given layer
+  // This function updates the input weights for a given layer.
+  // Copilot comment: Gradients are subtracted because this implementation
+  // performs gradient-descent weight updates.
 
   #ifdef NN_DEBUG_MODE
     NN::debugWaitSerialOutAvailable();
@@ -1683,7 +1692,7 @@ void NN::backpropagate_network(double* Y){
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::single_train(double* X, double* Y){
 
-   // This function performs single train on sigle training record (X - inputs, Y - outputs)
+   // This function performs a single training pass on one training record (X = inputs, Y = outputs).
    //  
    //  Arguments:
    //  - double* X - 1D array with input values (number of elements in X = number of nodes in input layer)
@@ -1731,7 +1740,7 @@ double NN::single_train(double* X, double* Y){
 
 // -----------------------------------------------------------------------------------------------------------------------
 double NN::list_train_dynamic_data(double** XList, double** YList, byte r_cnt) {
-  // This function performs train of the network on the full training set
+  // This function trains the network on the full training set.
   //  
   //  Arguments:
   //  - double** Xlist - 2D array with set of training inputs (num of rows = r_cnt, num of cols same as num of nodes in input layer)
@@ -1877,6 +1886,8 @@ void NN::disp_Outputs(){
 // -----------------------------------------------------------------------------------------------------------------------
 int NN::estimateHiddenLayerRAM(int n_cnt, int w_cnt){
 
+   // Copilot comment: This estimate is platform-dependent because sizeof(double),
+   // sizeof(int), and class layout can differ by Arduino architecture.
    // Formula explained:
    // - 3*sizeof(byte) - approx size of three NN_Layer private members: is_input_layer, n_cnt and w_cnt
    // - 4*(sizeof(int) + n_cnt*sizeof(double)) + (sizeof(int) - Related to 4 arrays A, B, D, Wb in NN_Layer
@@ -1887,7 +1898,7 @@ int NN::estimateHiddenLayerRAM(int n_cnt, int w_cnt){
    //   -- double pointer W** has sizeof(int)
    //   -- n_cnt of pointers for subarrays W*, each has sizeof(int)
    //   -- n_cnt*w_cnt cells with values sizeof(double)
-   // - LAYER_EXTRA_RAM - extra RAM for safety, experementally tested value (Arduino Nano). For 10-node layer with
+   // - LAYER_EXTRA_RAM - extra RAM for safety, experimentally tested value (Arduino Nano). For a 10-node layer with
    //   10 weights for each node difference between actual and estimated value was 17 bytes (593 vs 610). Or, for example 
    //   for n_cnt = 6, w_cnt = 10 diff was 9 bytes (361 vs 370 bytes)
 
@@ -1895,11 +1906,13 @@ int NN::estimateHiddenLayerRAM(int n_cnt, int w_cnt){
 }
 
 int NN::estimateInputLayerRAM(int n_cnt){
+   // Copilot comment: This estimate is retained for compatibility and is not
+   // required by normal network initialization.
    // Formula explained:
    // - 3*sizeof(byte) - approx size of three NN_Layer private members: is_input_layer, n_cnt and w_cnt
    // - 5*(sizeof(int) 5 pointers to A, B, D, Wb and W in NN_Layer
    // - n_cnt*sizeof(double) - n_cnt double values in array A
-   // - LAYER_EXTRA_RAM - extra RAM for safety/
+   // - LAYER_EXTRA_RAM - extra RAM for safety
    
   return 3*sizeof(byte) + 5*sizeof(int) + n_cnt*sizeof(double) + LAYER_EXTRA_RAM;
 }
