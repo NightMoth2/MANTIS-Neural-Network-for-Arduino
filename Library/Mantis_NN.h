@@ -3,11 +3,14 @@ NEURAL NETWORK FOR ARDUINO
 
 Two classes: NN_Layer and NN (NN has array of NN_Layers as its member)
 Features:
- - utilises backpropagation algorythm for learning
+ - Backpropagation algorythm for learning
  - Six activation functions for hiddean layers and output layer can be set independently (Sigmoid, Identity, ReLU, Softplus, Leaky ReLU, ELU)
- - MSE function as error function
- - It is possible to estimate RAM usage before allocation (using estimateTotalLayersRAM())
- - it is possible to programm recurrent neural network behavior using copy_node_activation() method
+ - MSE and BCE Loss functions
+ - Graadient clipping
+
+
+Version 3.8 - 2026-12-13
+- Binary Cross Entropy loss function added
 
 Version 3.7 - 2026-09-18
 - Gradient clipping option added
@@ -67,47 +70,47 @@ Refs:
 --
 NN
 --
-[1] R. Yehoshua, “Backpropagation: Step-By-Step Derivation,” Towards Data Science. 
+[1] R. Yehoshua, Backpropagation: Step-By-Step Derivation,鈥?Towards Data Science. 
     Accessed: Mar. 24, 2026. [Online]. Available: https://towardsdatascience.com/backpropagation-step-by-step-derivation-99ac8fbdcc28/
-[2] LDS team, “Backpropagation: The Engine of Deep Learning,” Let’s Data Science. 
+[2] LDS team, 鈥淏ackpropagation: The Engine of Deep Learning,鈥?Let鈥檚 Data Science. 
     Accessed: Mar. 24, 2026. [Online]. Available: https://letsdatascience.com/blog/backpropagation-engine-of-deep-learning
-[3] M. Nielsen, “How the backpropagation algorithm works (Chapter 2),” Neuralnetworksanddeeplearning. Accessed: Mar. 24, 2026. [Online]. 
+[3] M. Nielsen, 鈥淗ow the backpropagation algorithm works (Chapter 2),鈥?Neuralnetworksanddeeplearning. Accessed: Mar. 24, 2026. [Online]. 
     Available: http://neuralnetworksanddeeplearning.com/chap2.html
-[7] D. E. Rumelhart, G. E. Hinton, and R. J. Williams, “Learning representations by back-propagating errors,” Nature, vol. 323, no. 6088, pp. 533–536, Oct. 1986, doi: 10.1038/323533a0.
+[7] D. E. Rumelhart, G. E. Hinton, and R. J. Williams, 鈥淟earning representations by back-propagating errors,鈥?Nature, vol. 323, no. 6088, pp. 533鈥?36, Oct. 1986, doi: 10.1038/323533a0.
     Accesed: April 03, 2026. [Online]. Available: https://web.stanford.edu/~jlmcc/papers/PDP/Volume%201/Chap8_PDP86.pdf
-[4] GeeksForGeeks, “Activation functions in Neural Networks,” GeeksForGeeks. Accessed: Mar. 24, 2026. [Online]. 
+[4] GeeksForGeeks, 鈥淎ctivation functions in Neural Networks,鈥?GeeksForGeeks. Accessed: Mar. 24, 2026. [Online]. 
     Available: https://www.geeksforgeeks.org/machine-learning/activation-functions-neural-networks/
-[5] Ł. Gebel, “Why We Need Bias in Neural Networks,” Towards Data Science. Accessed: Mar. 24, 2026. [Online]. 
+[5] 艁. Gebel, 鈥淲hy We Need Bias in Neural Networks,鈥?Towards Data Science. Accessed: Mar. 24, 2026. [Online]. 
     Available: https://towardsdatascience.com/why-we-need-bias-in-neural-networks-db8f7e07cb98/   
 ---    
 RNN
 ---
-[6] J. L. Elman, “Finding Structure in Time,” Cognitive Science, vol. 14, no. 2, pp. 179–211, Mar. 1990, doi: 10.1207/s15516709cog1402_1.
+[6] J. L. Elman, 鈥淔inding Structure in Time,鈥?Cognitive Science, vol. 14, no. 2, pp. 179鈥?11, Mar. 1990, doi: 10.1207/s15516709cog1402_1.
     Accesed: April 03, 2026. [Online]. Available: https://onlinelibrary.wiley.com/doi/10.1207/s15516709cog1402_1
 -------------------------     
 Implementation on Arduino 
 -------------------------
-[7] Baxter, “Running a Neural Net on an Arduino UNO,” Baxter Builds. Accessed: Mar. 24, 2026. [Online]. 
+[7] Baxter, 鈥淩unning a Neural Net on an Arduino UNO,鈥?Baxter Builds. Accessed: Mar. 24, 2026. [Online]. 
     Available: https://baxterbuilds.com/running-a-neural-net-on-an-arduino-uno/  
 -----------------------    
 Memory usage estimation
 -----------------------
-[8] G. Shetty, “Determining the Size of a Class Object,” Cprogramming. Accessed: Apr. 20, 2026. [Online]. 
+[8] G. Shetty, 鈥淒etermining the Size of a Class Object,鈥?Cprogramming. Accessed: Apr. 20, 2026. [Online]. 
     Available: https://www.cprogramming.com/tutorial/size_of_class_object.html
 ----------    
 C++ Coding   
 ----------
-[9] A. Alam, “How to Pass 2D Array to a Function in C++,” Intellipaat Software Solutions. Accessed: Mar. 24, 2026. [Online]. 
+[9] A. Alam, 鈥淗ow to Pass 2D Array to a Function in C++,鈥?Intellipaat Software Solutions. Accessed: Mar. 24, 2026. [Online]. 
     Available: https://intellipaat.com/blog/pass-2d-array-parameter-to-functions-in-c-plus-plus/
-[10] J. Hu, “How to Pass 2D Array to a Function in C++,” DelftStack. Accessed: Mar. 24, 2026. [Online]. 
+[10] J. Hu, 鈥淗ow to Pass 2D Array to a Function in C++,鈥?DelftStack. Accessed: Mar. 24, 2026. [Online]. 
     Available: https://www.delftstack.com/howto/cpp/how-to-pass-2d-array-to-function-in-cpp/    
-[11] GeeksForGeeks, “How to Create a Dynamic 2D Array Inside a Class in C++?,” GeeksForGeeks. Accessed: Apr. 20, 2026. 
+[11] GeeksForGeeks, 鈥淗ow to Create a Dynamic 2D Array Inside a Class in C++?,鈥?GeeksForGeeks. Accessed: Apr. 20, 2026. 
     [Online]. Available: https://www.geeksforgeeks.org/cpp/create-dynamic-2d-array-inside-class-c/    
-[12] GeeksForGeeks, “How to Deallocate a 2D Array in C++?,” GeeksForGeeks. Accessed: Apr. 20, 2026. [Online]. 
+[12] GeeksForGeeks, 鈥淗ow to Deallocate a 2D Array in C++?,鈥?GeeksForGeeks. Accessed: Apr. 20, 2026. [Online]. 
     Available: https://www.geeksforgeeks.org/cpp/how-to-deallocate-a-2d-array-in-cpp/
-[13] GeeksForGeeks, “Destructors in C++,” GeeksForGeeks. Accessed: Apr. 20, 2026. [Online]. 
+[13] GeeksForGeeks, 鈥淒estructors in C++,鈥?GeeksForGeeks. Accessed: Apr. 20, 2026. [Online]. 
     Available: https://www.geeksforgeeks.org/cpp/destructors-c/
-[14] GeeksForGeeks, “How to initialize Array of objects with parameterized constructors in C++,” GeeksForGeeks. 
+[14] GeeksForGeeks, 鈥淗ow to initialize Array of objects with parameterized constructors in C++,鈥?GeeksForGeeks. 
     Accessed: Apr. 20, 2026. [Online]. Available: https://www.geeksforgeeks.org/cpp/how-to-initialize-array-of-objects-with-parameterized-constructors-in-c/
 
  */
@@ -130,15 +133,15 @@ C++ Coding
 //#define NN_HL_NORMALISATION
 
 // GRADIENT CLIPPING
-#define NN_USE_GRADIENT_CLIPPING
+//#define NN_USE_GRADIENT_CLIPPING
 #define NN_GRADIENT_CLIPPING_COEF 0.9
 
 // WEIGHTS INITIALIZATION
 #define NN_WEIGHTS_INIT_COEF 1.0 // weights initialised randomly -1*NN_WEIGHTS_INIT_COEF...+1*NN_WEIGHTS_INIT_COEF
 
 // Gradient update optimisation (NOT IMPLEMENTED)
-#define NN_GRADIENT_UPD_USE_MOMENTUM  // (NOT IMPLEMENTED)
-#define NN_MOMENTUM_COEF 0.1          // (NOT IMPLEMENTED)
+//#define NN_GRADIENT_UPD_USE_MOMENTUM  // (NOT IMPLEMENTED)
+//#define NN_MOMENTUM_COEF 0.1          // (NOT IMPLEMENTED)
 
 // ACTIVATION FUNCTIONS FOR HIDDEN LAYER(S) [CHOOSE ONE]
 #define NN_HL_AFUN_SIGMOID        // Sigmoid activation function
@@ -159,17 +162,18 @@ C++ Coding
 //#define NN_OL_AFUN_ELU          // ELU activation function
 
 // DOMAIN OF SELECTED ACTIVATION FUNCTIONS (input range)
-#define NN_HL_DOM_MIN -2.5   // lower bound of NN's input/hidden layers activation function domain
-#define NN_HL_DOM_MAX 2.5    // upper bound of NN's input/hidden layers activation function domain
-#define NN_OL_DOM_MIN -2.5   // lower bound of NN's output layer activation function domain
-#define NN_OL_DOM_MAX 2.5    // upper bound of NN's output layer activation function domain
+#define NN_HL_DOM_MIN 0.0   // lower bound of NN's input/hidden layers activation function domain
+#define NN_HL_DOM_MAX 1.0    // upper bound of NN's input/hidden layers activation function domain
+#define NN_OL_DOM_MIN 0.0   // lower bound of NN's output layer activation function domain
+#define NN_OL_DOM_MAX 1.0    // upper bound of NN's output layer activation function domain
 
 // LOSS FUNCTIONS [CHOOSE ONE]
 #define NN_LOSSFUN_MSE            // Mean Square Error loss function
+//#define NN_LOSSFUN_BCE            // Binary Cross Entropy loss function
 
 // OTHER PARAMS
 #define NN_BIAS_INIT_VAL 1.0         // Initial value for bias nodes
-#define NN_TRAINING_SPEED 0.3       // Training speed   
+#define NN_TRAINING_SPEED 0.1       // Training speed   
 #define NN_LEAKY_RELU_COEFF 0.01     // Coeff used in Leaky ReLU and ELU activation functions
 
 // TRAINING
@@ -288,6 +292,11 @@ class NN
     #if defined(NN_LOSSFUN_MSE)
       double fun_MSE(double o, double y);
       double fun_dMSE(double o, double y);
+    #endif
+
+    #if defined(NN_LOSSFUN_BCE)
+      double fun_BCE(double o, double y);
+      double fun_dBCE(double o, double y);
     #endif
 
     #if defined(NN_HL_AFUN_SIGMOID) || defined(NN_OL_AFUN_SIGMOID) || defined(NN_HL_AFUN_SOFTPLUS) || defined(NN_OL_AFUN_SOFTPLUS)
