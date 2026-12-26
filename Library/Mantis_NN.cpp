@@ -537,9 +537,7 @@ double NN::getB(byte l, byte n){
 }
 
 double NN::getD(byte l, byte n){
-  // Copilot comment: This getter currently returns the bias value through getB(n);
-  // preserving existing behavior is intentional until the implementation is corrected.
-  return L[l].getB(n);
+  return L[l].getD(n);
 }
 
 double NN::getWb(byte l, byte n){
