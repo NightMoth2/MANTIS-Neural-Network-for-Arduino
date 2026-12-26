@@ -244,7 +244,7 @@ NN::NN(){
   #endif
   
   this->l_cnt = 0;
-  LNodesCnt = new byte[l_cnt];
+  LNodesCnt = NULL; //new byte[l_cnt];
   L = NULL;
 
   #ifdef NN_DEBUG_MODE
@@ -617,6 +617,35 @@ double NN::fun_MSE(double o, double y){
 
 double NN::fun_dMSE(double o, double y){
   return 2.0 * (o - y);
+}
+#endif
+
+// -----------------------------------------------------------------------------------------------------------------------
+#ifdef NN_LOSSFUN_BCE
+double NN::fun_BCE(double o, double y){
+
+  if(o <= 0){
+    o = 0.000001;
+  }
+
+  if(o >= 1){
+    o = 0.999999;
+  }
+  
+  return -(y*log(o) + (1 - y)*log(1 - o));
+}
+    
+double NN::fun_dBCE(double o, double y){
+
+  if(o <= 0){
+    o = 0.000001;
+  }
+
+  if(o >= 1){
+    o = 0.999999;
+  }
+
+  return (1 - y)/(1 - o) - y/o;
 }
 #endif
 
@@ -1049,6 +1078,10 @@ double NN::fun_Loss(double o, double y){
   #ifdef NN_LOSSFUN_MSE
     return NN::fun_MSE(o, y);
   #endif
+
+  #ifdef NN_LOSSFUN_BCE
+    return NN::fun_BCE(o, y);
+  #endif
 }
 
 // -----------------------------------------------------------------------------------------------------------------------
@@ -1057,6 +1090,10 @@ double NN::fun_dLoss(double o, double y){
   // apply selected loss function 
   #ifdef NN_LOSSFUN_MSE
     return NN::fun_dMSE(o, y);
+  #endif
+
+  #ifdef NN_LOSSFUN_BCE
+    return NN::fun_dBCE(o, y);
   #endif
 }
 
@@ -1366,7 +1403,7 @@ void NN::calc_output_layer_deltas(double* Y){
       // Calculate derivative of a loss function           
       dJ = NN::fun_dLoss(L[l_cnt - 1].getA(n), Y[n]);
 
-      // Calculate erivative of an activation function
+      // Calculate derivative of an activation function
       z = calcNeuroneNetInput(l_cnt - 1, n);
       dA = NN::fun_dAct_O(z);
       //dA = NN::fun_dAct_O(L[l_cnt - 1].getA(n));
@@ -1632,7 +1669,7 @@ void NN::backpropagate_network(double* Y){
   NN::update_layer_weights(l_cnt - 1);
   
   // Calc deltas and update weights for hidden layers
-  for(int idx = l_cnt - 2; idx >= 1; idx--){
+  for(byte idx = l_cnt - 2; idx >= 1; idx--){
     NN::calc_hidden_layer_deltas(idx);
     NN::update_layer_weights(idx);
   }
@@ -1890,3 +1927,4 @@ void NN::debugWaitSerialOutAvailable(){
   }  
   #endif
 }
+
